@@ -1,0 +1,4 @@
+library\service\LibraryServiceTest.class
+library\service\FakeMailer.class
+library\model\ModelTest.class
+library\service\TestClock.class

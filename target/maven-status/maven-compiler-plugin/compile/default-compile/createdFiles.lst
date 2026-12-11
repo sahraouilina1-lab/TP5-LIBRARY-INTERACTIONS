@@ -1,0 +1,16 @@
+library\model\Author.class
+library\model\CopyStatus.class
+library\model\ReservationStatus.class
+library\service\Catalog.class
+library\model\Copy.class
+library\service\ConsoleMailer.class
+library\model\Reservation.class
+library\service\LoanService.class
+library\model\Member.class
+library\model\StudentMember.class
+library\model\TeacherMember.class
+library\service\ReservationService.class
+library\model\Book.class
+library\model\Loan.class
+library\service\Mailer.class
+library\service\MemberRegistry.class

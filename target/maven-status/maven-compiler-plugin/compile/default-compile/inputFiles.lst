@@ -1,0 +1,16 @@
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\Author.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\Book.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\Copy.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\CopyStatus.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\Loan.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\Member.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\Reservation.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\ReservationStatus.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\StudentMember.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\model\TeacherMember.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\service\Catalog.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\service\ConsoleMailer.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\service\LoanService.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\service\Mailer.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\service\MemberRegistry.java
+C:\Users\DELL\Desktop\tp5-library-interactions\tp5-library-interactions\src\main\java\library\service\ReservationService.java
