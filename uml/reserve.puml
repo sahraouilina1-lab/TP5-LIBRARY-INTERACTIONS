@@ -1,0 +1,28 @@
+@startuml
+title Design sequence - reserve
+actor Member
+participant ":ReservationService" as S
+participant ":Catalog" as C
+participant "b : Book" as B
+participant ":Mailer" as Ml
+participant "r : Reservation" as R
+Member -> S : reserve(member, isbn)
+activate S
+S -> C : findBook(isbn)
+C --> S : b
+S -> B : availableCopies()
+B --> S : n
+alt n > 0
+  S --> Member : Optional.empty()
+else n = 0
+  S -> Member : reserve(b, today)
+  activate Member
+  create R
+  Member -> R : <<create>> Reservation(member, b, today)
+  Member --> S : r
+  deactivate Member
+  S ->> Ml : sendConfirmation(member, b)
+  S --> Member : Optional.of(r)
+end
+deactivate S
+@enduml

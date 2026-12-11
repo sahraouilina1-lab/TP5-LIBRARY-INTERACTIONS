@@ -1,0 +1,87 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+abstract class Member {
+  - memberNumber : String
+  - name : String
+  - email : String
+  - loans : List<Loan>
+  - reservations : List<Reservation>
+  {abstract} + maxLoans() : int
+  + canBorrow() : boolean
+  + borrow(copy : Copy, startDate : LocalDate) : Loan
+  + reserve(book : Book, date : LocalDate) : Reservation
+  + getLoans() : List<Loan>
+  + getReservations() : List<Reservation>
+}
+
+class StudentMember {
+  - level : String
+  + maxLoans() : int
+}
+
+class TeacherMember {
+  - department : String
+  + maxLoans() : int
+}
+
+class Loan {
+  - loanDate : LocalDate
+  - dueDate : LocalDate
+  - returnDate : LocalDate [0..1]
+  - member : Member
+  - copy : Copy
+  - Loan(member : Member, copy : Copy, loanDate : LocalDate)
+  + isLate(today : LocalDate) : boolean
+  + close(date : LocalDate) : void
+}
+
+class Copy {
+  - inventoryNumber : String
+  - status : CopyStatus
+  - book : Book
+  - loans : List<Loan>
+  + isAvailable() : boolean
+  + getCurrentLoan() : Optional<Loan>
+  + markLost() : void
+}
+
+class Book {
+  - isbn : String
+  - title : String
+  - year : int
+  - authors : List<Author>
+  - copies : List<Copy>
+  - reservations : List<Reservation>
+  + addAuthor(author : Author) : void
+  + availableCopies() : int
+  + firstReservation() : Reservation
+}
+
+class Author {
+  - name : String
+  - books : List<Book>
+}
+
+class Reservation {
+  - date : LocalDate
+  - member : Member
+  - book : Book
+}
+
+enum CopyStatus {
+  AVAILABLE
+  BORROWED
+  LOST
+}
+
+Member <|-- StudentMember
+Member <|-- TeacherMember
+Member "1" -- "0..*" Loan : loans
+Loan "0..*" --> "1" Copy : copy
+Book "1" -- "0..*" Copy : copies
+Book "0..*" -- "1..*" Author : authors
+Member "1" -- "0..*" Reservation
+Reservation "0..*" --> "1" Book
+@enduml

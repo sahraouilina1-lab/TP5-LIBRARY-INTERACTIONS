@@ -1,0 +1,26 @@
+@startuml
+title Design sequence - lendCopy
+actor Librarian
+participant ":LoanService" as S
+participant ":MemberRegistry" as MR
+participant ":Catalog" as C
+participant "m : Member" as M
+participant "c : Copy" as Cp
+participant "l : Loan" as L
+Librarian -> S : lendCopy(memberNumber, inventoryNumber)
+activate S
+S -> MR : find(memberNumber)
+MR --> S : m
+S -> C : findCopy(inventoryNumber)
+C --> S : c
+S -> S : today()
+S -> M : borrow(c, today)
+activate M
+create L
+M -> L : <<create>> Loan(m, c, today)
+M -> Cp : registerLoan(l)
+M --> S : l
+deactivate M
+S --> Librarian : l
+deactivate S
+@enduml

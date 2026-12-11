@@ -1,0 +1,62 @@
+@startuml
+skinparam objectAttributeIconSize 0
+
+object "book : Book" as book {
+  isbn = "978-0-00-000001-1"
+  title = "Software Engineering"
+  year = 2016
+}
+
+object "a1 : Author" as a1 {
+  name = "First author"
+}
+object "a2 : Author" as a2 {
+  name = "Second author"
+}
+
+object "c1 : Copy" as c1 {
+  inventoryNumber = "C-001"
+  status = BORROWED
+}
+object "c2 : Copy" as c2 {
+  inventoryNumber = "C-002"
+  status = BORROWED
+}
+
+object "student : StudentMember" as student {
+  memberNumber = "M-01"
+  name = "Student 1"
+  email = "s1@example.org"
+  level = "L3"
+}
+
+object "teacher : TeacherMember" as teacher {
+  memberNumber = "T-03"
+  name = "Teacher"
+  email = "t3@example.org"
+  department = "CS"
+}
+
+object "loan1 : Loan" as loan1 {
+  loanDate = 2026-10-01
+  dueDate = 2026-10-15
+}
+object "loan2 : Loan" as loan2 {
+  loanDate = 2026-10-01
+  dueDate = 2026-10-15
+}
+object "reservation1 : Reservation" as reservation1 {
+  date = 2026-10-02
+}
+
+book -- a1
+book -- a2
+book -- c1
+book -- c2
+student -- loan1
+student -- loan2
+loan1 -- c1
+loan2 -- c2
+teacher -- reservation1
+reservation1 -- book
+@enduml

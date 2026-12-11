@@ -1,0 +1,9 @@
+@startuml
+title SSD - Register a loan
+actor Librarian
+participant ":LibrarySystem" as System
+Librarian -> System : registerLoan(memberNumber, inventoryNumber)
+activate System
+System --> Librarian : loan(dueDate)
+deactivate System
+@enduml

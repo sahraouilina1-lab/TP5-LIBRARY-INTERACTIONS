@@ -1,0 +1,34 @@
+@startuml
+title Design sequence - returnCopy
+actor Librarian
+participant ":LoanService" as S
+participant ":Catalog" as C
+participant "c : Copy" as Cp
+participant "l : Loan" as L
+participant "m : Member" as M
+participant "r : Reservation" as R
+participant ":Mailer" as Ml
+Librarian -> S : returnCopy(inventoryNumber)
+activate S
+S -> C : findCopy(inventoryNumber)
+C --> S : c
+S -> Cp : getCurrentLoan()
+Cp --> S : l
+S -> S : today()
+S -> L : close(today)
+opt loan is late
+  S -> L : isLate(today)
+  L --> S : true
+  S -> L : getMember()
+  L --> S : m
+  S -> M : suspend(today + 7 days)
+end
+S -> Cp : firstReservation()
+Cp --> S : r
+opt a waiting reservation exists
+  S -> R : copyReturned()
+  S ->> Ml : notifyAvailable(r)
+end
+S --> Librarian : return registered
+deactivate S
+@enduml
